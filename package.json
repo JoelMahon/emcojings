@@ -1,0 +1,63 @@
+{
+  "name": "emcojings",
+  "version": "0.2.1",
+  "description": "Convert numbers to emoji and Unicode digit sets: keycaps 1️⃣, circled ①, bold 𝟏, kanji 一 (including proper 二千二十六), 100+ sets, selectable by name or by example glyph.",
+  "keywords": [
+    "number",
+    "emoji",
+    "digits",
+    "keycap",
+    "unicode",
+    "numerals",
+    "kanji",
+    "circled",
+    "number-to-emoji",
+    "convert"
+  ],
+  "license": "MIT",
+  "author": "Joel Mahon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoelMahon/emcojings.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JoelMahon/emcojings/issues"
+  },
+  "homepage": "https://github.com/JoelMahon/emcojings#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "emcojings": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "bin",
+    "index.d.ts"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=cjs --platform=neutral --target=es2020 --outfile=dist/index.cjs",
+    "test": "node --test test/test.js",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  }
+}
